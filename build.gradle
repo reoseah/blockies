@@ -13,11 +13,11 @@ repositories {
 }
 
 dependencies {
-	minecraft libs.mc
+	minecraft libs.minecraft
 	mappings variantOf(libs.yarn) { classifier "v2" }
 
-	modImplementation libs.fl
-	modImplementation libs.fapi
+	modImplementation libs.fabricloader
+	modImplementation libs.fabricapi
 }
 
 processResources {
@@ -33,9 +33,9 @@ processResources {
 		authors       : authors.split(", ").join("\",\n    \""),
 		contributors  : contributors.split(", ").join("\",\n    \""),
 		members       : "${authors}${contributors ? ". Contributions by ${contributors}." : ""}",
-		mc            : compatibleVersions.split(", ")[0],
-		fl            : libs.versions.fl.get(),
-		fapi          : libs.versions.fapi.get(),
+		minecraft     : compatibleVersions.split(", ")[0],
+		fabricloader  : libs.versions.fabricloader.get(),
+		fabricapi     : libs.versions.fabricapi.get(),
 	]
 	inputs.properties meta
 	filesMatching("*.mod.json") { expand(meta) }
@@ -74,6 +74,6 @@ modrinth {
 	changelog = "$System.env.CHANGELOG"
 	syncBodyFrom = "<!--DO NOT EDIT MANUALLY: synced from gh readme-->\n" + rootProject.file("README.md").text
 	dependencies {
-		required.version "fabric-api", libs.versions.fapi.get()
+		required.version "fabric-api", libs.versions.fabricapi.get()
 	}
 }

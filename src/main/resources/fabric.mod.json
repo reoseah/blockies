@@ -21,15 +21,15 @@
 		"${modId}.mixins.json"
 	],
 	"depends": {
-		"minecraft": ">=${mc}",
-		"fabricloader": ">=${fl}",
-		"fabric-api": ">=${fapi}"
+		"minecraft": ">=${minecraft}",
+		"fabricloader": ">=${fabricloader}",
+		"fabric-api": ">=${fabricapi}"
 	},
 	"suggests": {
 	},
 	"entrypoints": {
 		"main": [
-			"io.github.username.modid.ModId"
+			"io.github.reoseah.blockies.Blockies"
 		],
 		"client": [
 		]
